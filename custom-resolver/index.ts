@@ -21,6 +21,7 @@ import { updatePassword } from "./updatePassword";
 import { querySimilarProducts } from "./querySimilarProducts";
 import { requestCall } from "./requestCall";
 import { requestForCustomCake } from "./requestForCustomCake";
+import { requestForCooperation } from "./requestForCooperation";
 
 export const customExtendResolvers = (baseSchema: GraphQLSchema) => {
   return mergeSchemas({
@@ -45,11 +46,11 @@ export const customExtendResolvers = (baseSchema: GraphQLSchema) => {
      phoneNumber: String!
     }
 
-    input RequestCallInput {
+    input RequestForCooperationInput {
      email: String!
      company: String!
      message: String!
-     phoneNumber: String!
+     phoneNumber: String
     }
 
     input RequestForCustomCakeInput {
@@ -108,8 +109,9 @@ export const customExtendResolvers = (baseSchema: GraphQLSchema) => {
         checkOut(deliveryAddressId: String, shippingCost: Int!, paymentMethod: String!, deliveryOption: String!, deliveryDate: DateTime!,  customerNote: String, orderReceiver: OrderReceiverInput): Payment!
         registerUser(registerData: RegisterUserInput!): User!
         uploadImageCustomization(files: [Upload!]!): [CustomizeImage!]!
-        requestCall(requestCallInput: RequestCallInput!): String!
-        requestForCustomCake(requestForCustomCakeInput: RequestForCustomCakeInput!): RequestForCustomCakeRespone! 
+        requestCall(phoneNumber: String!): String!
+        requestForCooperation(requestInput: RequestForCooperationInput!): String!
+        requestForCustomCake(requestForCustomCakeInput: RequestForCustomCakeInput!): RequestForCustomCakeRespone!
     }
     `,
 
@@ -129,6 +131,7 @@ export const customExtendResolvers = (baseSchema: GraphQLSchema) => {
         sendPasswordResetToken,
         updatePassword,
         requestCall,
+        requestForCooperation,
         requestForCustomCake,
       },
 

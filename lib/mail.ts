@@ -4,6 +4,7 @@ import Handlebars from "handlebars";
 import fs from "fs";
 import path from "path";
 import { getSecret } from "./getSecret";
+
 dotenv.config();
 
 export type SellerNewOrderNotification = {
@@ -23,6 +24,30 @@ export type SellerNewOrderNotification = {
   orderurl: string;
 };
 
+interface RequestCooperstionInput {
+  email: string;
+  company: string;
+  message: string;
+  phoneNumber: string | null;
+}
+
+interface RequestForCustomCakeInput {
+  shape: string;
+  filling: string;
+  stackLevel: string;
+  guestNum: string;
+  colorPallete: string;
+  allergies: string;
+  textDescription: string;
+  decorations: string;
+  refPhoto: string | null;
+  eventDate: string;
+  occassion: string;
+  name: string;
+  phoneNumber: string;
+  address: string;
+}
+
 const templatePath = path.join(process.cwd(), "mail-template");
 
 const verificationHtml = fs.readFileSync(`${templatePath}/verification.html`, "utf-8");
@@ -30,6 +55,7 @@ const resetPasswordHtml = fs.readFileSync(`${templatePath}/reset-password.html`,
 const orderNotificationHtml = fs.readFileSync(`${templatePath}/order.html`, "utf-8");
 const sellerNotificationHtml = fs.readFileSync(`${templatePath}/seller.html`, "utf-8");
 const requestCallHtml = fs.readFileSync(`${templatePath}/request-call.html`, "utf-8");
+const requestCooperationHtml = fs.readFileSync(`${templatePath}/cooperation-req.html`, "utf-8");
 const requestCustomCakeHtml = fs.readFileSync(`${templatePath}/custom-cake-req.html`, "utf-8");
 
 const yandexUserMail = getSecret("YANDEX_USER_MAIL");
@@ -141,25 +167,9 @@ export async function sendNewOrderNotificationToSeller({
   }
 }
 
-export interface RequestCallFields {
-  email: string;
-  company: string;
-  message: string;
-  phoneNumber: string;
-}
-
-export async function sendRequestCall({
-  requestCallInput,
-}: {
-  requestCallInput: RequestCallFields;
-}) {
+export async function sendRequestCall({ phoneNumber }: { phoneNumber: string }) {
   try {
-    const html = requestCallHtml
-      .replace("{{ EMAIL }}", requestCallInput.email)
-      .replace("{{ COMPANY }}", requestCallInput.company)
-      .replace("{{ MESSAGE }}", requestCallInput.message)
-      .replace("{{ PHONE_NUMBER }}", requestCallInput.phoneNumber);
-
+    const html = requestCallHtml.replace("{{phonenumber}}", phoneNumber);
     await transporter.sendMail({
       subject: "Новый запрос на звонок",
       from: {
@@ -174,21 +184,32 @@ export async function sendRequestCall({
   }
 }
 
-interface RequestForCustomCakeInput {
-  shape: string;
-  filling: string;
-  stackLevel: string;
-  guestNum: string;
-  colorPallete: string;
-  allergies: string;
-  textDescription: string;
-  decorations: string;
-  refPhoto: string | null;
-  eventDate: string;
-  occassion: string;
-  name: string;
-  phoneNumber: string;
-  address: string;
+export async function sendCooperationRequest({
+  requestInput,
+}: {
+  requestInput: RequestCooperstionInput;
+}) {
+  try {
+    const template = Handlebars.compile(requestCooperationHtml);
+    const data = {
+      ...requestInput,
+      phonenumber: requestInput.phoneNumber,
+    };
+
+    const html = template(data);
+
+    await transporter.sendMail({
+      subject: "Новый запрос на сотрудничество",
+      from: {
+        name: "Ellcakes",
+        address: process.env.YANDEX_USER_MAIL,
+      },
+      to: process.env.SUPPORT_EMAIL,
+      html,
+    });
+  } catch (error) {
+    console.error("An error occur while trying to send email", error);
+  }
 }
 
 export async function sendCustomCakeRequest({

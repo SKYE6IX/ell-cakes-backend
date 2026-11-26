@@ -1,11 +1,12 @@
 import { Context } from ".keystone/types";
-import { sendRequestCall, RequestCallFields } from "../lib/mail";
+import { sendRequestCall } from "../lib/mail";
 
 export const requestCall = async (
   root: any,
-  { requestCallInput }: { requestCallInput: RequestCallFields },
+  { phoneNumber }: { phoneNumber: string },
   context: Context,
 ) => {
-  await sendRequestCall({ requestCallInput });
+  await sendRequestCall({ phoneNumber });
+
   return "Request Sent!";
 };

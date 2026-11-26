@@ -2454,7 +2454,8 @@ type Mutation {
   checkOut(deliveryAddressId: String, shippingCost: Int!, paymentMethod: String!, deliveryOption: String!, deliveryDate: DateTime!, customerNote: String, orderReceiver: OrderReceiverInput): Payment!
   registerUser(registerData: RegisterUserInput!): User!
   uploadImageCustomization(files: [Upload!]!): [CustomizeImage!]!
-  requestCall(requestCallInput: RequestCallInput!): String!
+  requestCall(phoneNumber: String!): String!
+  requestForCooperation(requestInput: RequestForCooperationInput!): String!
   requestForCustomCake(requestForCustomCakeInput: RequestForCustomCakeInput!): RequestForCustomCakeRespone!
 }
 
@@ -2709,11 +2710,11 @@ input RegisterUserInput {
   phoneNumber: String!
 }
 
-input RequestCallInput {
+input RequestForCooperationInput {
   email: String!
   company: String!
   message: String!
-  phoneNumber: String!
+  phoneNumber: String
 }
 
 input RequestForCustomCakeInput {

@@ -1,20 +1,17 @@
 import { list } from "@keystone-6/core";
 import { timestamp, text, image } from "@keystone-6/core/fields";
-import { allOperations } from "@keystone-6/core/access";
-import { isSignedIn as hasSession, permissions, rules } from "../access";
+import { allowAll } from "@keystone-6/core/access";
+import { permissions } from "../access";
 
 export const Review = list({
   access: {
     operation: {
-      ...allOperations(hasSession),
-    },
-    filter: {
-      query: rules.canReadOrder,
-      update: permissions.canManageOrder,
-      delete: permissions.canManageOrder,
+      query: allowAll,
+      create: permissions.canManageProduct,
+      update: permissions.canManageProduct,
+      delete: permissions.canManageProduct,
     },
   },
-
   fields: {
     user: text({ validation: { isRequired: true }, label: "Имя" }),
     description: text({ validation: { isRequired: true }, label: "Описания" }),

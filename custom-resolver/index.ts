@@ -109,7 +109,7 @@ export const customExtendResolvers = (baseSchema: GraphQLSchema) => {
         checkOut(deliveryAddressId: String, shippingCost: Int!, paymentMethod: String!, deliveryOption: String!, deliveryDate: DateTime!,  customerNote: String, orderReceiver: OrderReceiverInput): Payment!
         registerUser(registerData: RegisterUserInput!): User!
         uploadImageCustomization(files: [Upload!]!): [CustomizeImage!]!
-        requestCall(phoneNumber: String!): String!
+        requestCall(name: String!, phoneNumber: String!): String!
         requestForCooperation(requestInput: RequestForCooperationInput!): String!
         requestForCustomCake(requestForCustomCakeInput: RequestForCustomCakeInput!): RequestForCustomCakeRespone!
     }

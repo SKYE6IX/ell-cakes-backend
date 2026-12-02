@@ -3,10 +3,10 @@ import { sendRequestCall } from "../lib/mail";
 
 export const requestCall = async (
   root: any,
-  { phoneNumber }: { phoneNumber: string },
+  { name, phoneNumber }: { name: string; phoneNumber: string },
   context: Context,
 ) => {
-  await sendRequestCall({ phoneNumber });
+  await sendRequestCall({ name, phoneNumber });
 
   return "Request Sent!";
 };

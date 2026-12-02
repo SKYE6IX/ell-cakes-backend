@@ -167,9 +167,15 @@ export async function sendNewOrderNotificationToSeller({
   }
 }
 
-export async function sendRequestCall({ phoneNumber }: { phoneNumber: string }) {
+export async function sendRequestCall({
+  name,
+  phoneNumber,
+}: {
+  name: string;
+  phoneNumber: string;
+}) {
   try {
-    const html = requestCallHtml.replace("{{phonenumber}}", phoneNumber);
+    const html = requestCallHtml.replace("{{name}}", name).replace("{{phonenumber}}", phoneNumber);
     await transporter.sendMail({
       subject: "Новый запрос на звонок",
       from: {

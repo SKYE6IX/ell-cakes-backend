@@ -59,9 +59,9 @@ export const customExtendResolvers = (baseSchema: GraphQLSchema) => {
       stackLevel: String!
       guestNum: String!
       colorPallete: String!
-      allergies: String!
-      textDescription: String!
-      decorations: String!
+      allergies: String
+      textDescription: String
+      decorations: String
       refPhoto: [Upload!]
       eventDate: String!
       occassion: String!
